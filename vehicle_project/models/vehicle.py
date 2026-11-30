@@ -26,3 +26,6 @@ class Vehicle:
 
     def get_info(self):
         return f"{self.brand} {self.model}, {self.year} год, скорость: {self.speed} км/ч"
+
+    def __str__(self):
+        return self.get_info()

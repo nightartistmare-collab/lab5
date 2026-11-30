@@ -29,6 +29,9 @@ def main():
         print("Ошибка:", error)
     print("Скорость после попытки присвоить отрицательное значение:", vehicle1.speed)
 
+    print(vehicle1)
+    print(vehicle2)
+
 
 if __name__ == "__main__":
     main()
