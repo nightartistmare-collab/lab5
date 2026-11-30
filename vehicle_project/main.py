@@ -1,3 +1,4 @@
+from models.car import Car
 from models.vehicle import Vehicle
 
 
@@ -31,6 +32,15 @@ def main():
 
     print(vehicle1)
     print(vehicle2)
+
+    car = Car("Hyundai", "Solaris", 2021, 4)
+    print("Автомобиль:", car.get_info())
+    car.accelerate(80)
+    print("После разгона:", car.get_info())
+    car.brake(30)
+    print("После торможения:", car.get_info())
+    car.stop()
+    print("После остановки:", car.get_info())
 
 
 if __name__ == "__main__":
