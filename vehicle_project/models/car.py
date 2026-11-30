@@ -8,3 +8,6 @@ class Car(Vehicle):
 
     def get_info(self):
         return f"{super().get_info()}, количество дверей: {self.doors}"
+
+    def move(self):
+        print(f"Автомобиль {self.brand} {self.model} едет по дороге")

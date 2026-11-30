@@ -3,8 +3,14 @@ from models.vehicle import Vehicle
 
 
 def main():
-    vehicle1 = Vehicle("Toyota", "Camry", 2020)
-    vehicle2 = Vehicle("Lada", "Vesta", 2022)
+    try:
+        Vehicle("Toyota", "Camry", 2020)
+    except TypeError as error:
+        print("Нельзя создать объект Vehicle:", error)
+        print("Vehicle содержит абстрактный метод move(), который должны реализовать наследники.")
+
+    vehicle1 = Car("Toyota", "Camry", 2020, 4)
+    vehicle2 = Car("Lada", "Vesta", 2022, 4)
 
     print("Первый автомобиль:", vehicle1.brand, vehicle1.model, vehicle1.year, vehicle1.speed)
     print("Второй автомобиль:", vehicle2.brand, vehicle2.model, vehicle2.year, vehicle2.speed)

@@ -8,3 +8,6 @@ class Truck(Vehicle):
 
     def get_info(self):
         return f"{super().get_info()}, максимальная грузоподъёмность: {self.max_load} кг"
+
+    def move(self):
+        print(f"Грузовик {self.brand} {self.model} перевозит груз")
