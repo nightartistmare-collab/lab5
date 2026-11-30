@@ -1,4 +1,5 @@
 from garage import Garage
+from models.bus import Bus
 from models.car import Car
 from models.motorcycle import Motorcycle
 from models.truck import Truck
@@ -55,6 +56,7 @@ def main():
         car,
         Truck("КамАЗ", "5490", 2023, 10000),
         Motorcycle("Урал", "Турист", 2022, True),
+        Bus("ЛиАЗ", "5292", 2024, 100, "т54"),
     ]
 
     for vehicle in vehicles:
