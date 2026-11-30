@@ -1,4 +1,6 @@
 from models.car import Car
+from models.motorcycle import Motorcycle
+from models.truck import Truck
 from models.vehicle import Vehicle
 
 
@@ -47,6 +49,16 @@ def main():
     print("После торможения:", car.get_info())
     car.stop()
     print("После остановки:", car.get_info())
+
+    vehicles = [
+        car,
+        Truck("КамАЗ", "5490", 2023, 10000),
+        Motorcycle("Урал", "Турист", 2022, True),
+    ]
+
+    for vehicle in vehicles:
+        vehicle.move()
+        print(vehicle.get_info())
 
 
 if __name__ == "__main__":
