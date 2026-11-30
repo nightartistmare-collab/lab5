@@ -1,3 +1,4 @@
+from garage import Garage
 from models.car import Car
 from models.motorcycle import Motorcycle
 from models.truck import Truck
@@ -59,6 +60,21 @@ def main():
     for vehicle in vehicles:
         vehicle.move()
         print(vehicle.get_info())
+
+    garage = Garage()
+    for vehicle in vehicles:
+        garage.add_vehicle(vehicle)
+
+    print("Все транспортные средства в гараже:")
+    garage.show_all()
+
+    print("Поиск по марке КамАЗ:")
+    for vehicle in garage.find_by_brand("КамАЗ"):
+        print(vehicle)
+
+    garage.remove_vehicle(car)
+    print("Гараж после удаления автомобиля:")
+    garage.show_all()
 
 
 if __name__ == "__main__":
