@@ -5,12 +5,29 @@ def main():
     vehicle1 = Vehicle("Toyota", "Camry", 2020)
     vehicle2 = Vehicle("Lada", "Vesta", 2022)
 
-    print("Первый автомобиль:", vehicle1.brand, vehicle1.model, vehicle1.year, vehicle1._speed)
-    print("Второй автомобиль:", vehicle2.brand, vehicle2.model, vehicle2.year, vehicle2._speed)
+    print("Первый автомобиль:", vehicle1.brand, vehicle1.model, vehicle1.year, vehicle1.speed)
+    print("Второй автомобиль:", vehicle2.brand, vehicle2.model, vehicle2.year, vehicle2.speed)
 
-    vehicle1._speed = 60
-    print("Скорость первого автомобиля после изменения:", vehicle1._speed)
-    print("Скорость второго автомобиля:", vehicle2._speed)
+    vehicle1.accelerate(60)
+    print("Скорость первого автомобиля после изменения:", vehicle1.speed)
+    print("Скорость второго автомобиля:", vehicle2.speed)
+
+    print("После разгона:", vehicle1.get_info())
+    vehicle1.brake(20)
+    print("После торможения:", vehicle1.get_info())
+    vehicle1.brake(100)
+    print("После сильного торможения:", vehicle1.get_info())
+    vehicle1.accelerate(30)
+    vehicle1.stop()
+    print("После остановки:", vehicle1.get_info())
+
+    vehicle1.speed = 50
+    print("После присваивания speed:", vehicle1.get_info())
+    try:
+        vehicle1.speed = -10
+    except ValueError as error:
+        print("Ошибка:", error)
+    print("Скорость после попытки присвоить отрицательное значение:", vehicle1.speed)
 
 
 if __name__ == "__main__":
